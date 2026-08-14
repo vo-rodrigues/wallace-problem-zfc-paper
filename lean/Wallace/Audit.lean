@@ -1,4 +1,4 @@
-import Wallace.StatementAudit
+import Wallace.FullMain
 import Mathlib.Util.AssertNoSorry
 
 /-!

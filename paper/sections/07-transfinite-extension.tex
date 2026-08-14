@@ -1,0 +1,132 @@
+\section{Extending the homomorphisms}
+
+The previous section solves the problem on a countable subgroup: for each
+nonzero $x\in G$, it constructs a homomorphism on $G_D$ that does not vanish
+at $x$ and satisfies every prescribed limit equation associated with a
+coordinate in $D$, where $D$ is a suitable countable subset of $\cfrak$.
+We now extend this homomorphism to all of $G$.
+
+\begin{proposition}\label{prop:transfinite-extension}
+Let $D\subseteq\cfrak$ be such that, for every $\alpha<\cfrak$,
+\[
+ \iota(\alpha)\in D\quad\Longrightarrow\quad
+ \supp h_\alpha(n)\subseteq D\quad\text{for every }n\in\N.
+\]
+Suppose that $\psi_D:G_D\to\T$ satisfies
+\eqref{eq:local-admissibility} whenever $\iota(\alpha)\in D$.  Then
+$\psi_D$ extends to a homomorphism $\psi:G\to\T$ satisfying
+\[
+ p_\alpha\text{-}\lim_n\psi(h_\alpha(n))
+ =\psi(e_{\iota(\alpha)})
+ \qquad(\alpha<\cfrak).
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\T$ is an injective Abelian group, $\psi_D$ extends from the subgroup
+$G_D$ of $\Q^{(D)}$ to a homomorphism
+\[
+ \widetilde\psi_D:\Q^{(D)}\longrightarrow\T.
+\]
+
+By transfinite recursion, we construct homomorphisms
+$\theta_\xi:\Q\to\T$ for each $\xi<\cfrak$.
+If $\xi\in D$, let
+\[
+ \theta_\xi(q)=\widetilde\psi_D(qe_\xi)
+ \qquad(q\in\Q).
+\]
+Suppose next that $\xi\notin D$ and $\xi\in\iota[\cfrak]$.
+Since $\iota$ is injective, there is a unique $\alpha<\cfrak$ such that
+$\xi=\iota(\alpha)$.  By \eqref{eq:prepared-support}, all coordinates in
+$h_\alpha(n)$ precede $\xi$, so the values
+\begin{equation}\label{eq:stage-evaluation}
+ w_{\alpha,n}=
+ \sum_{\eta\in\supp h_\alpha(n)}
+ \theta_\eta(h_\alpha(n)(\eta))
+\end{equation}
+are already defined.  Let
+\begin{equation}\label{eq:compact-stage-limit}
+ t_\alpha=p_\alpha\text{-}\lim_n w_{\alpha,n},
+\end{equation}
+which exists by compactness of $\T$.
+
+Define $\rho:\Z\to\T$ by $\rho(k)=kt_\alpha$.  The injectivity of $\T$
+supplies an extension $\theta_\xi:\Q\to\T$.  In particular,
+\begin{equation}\label{eq:coordinate-one}
+ \theta_\xi(1)=t_\alpha.
+\end{equation}
+If $\xi\notin D\cup\iota[\cfrak]$, put $\theta_\xi=0$.
+
+The family $(\theta_\xi)_{\xi<\cfrak}$ induces a homomorphism on the
+direct sum $\Q^{(\cfrak)}$, namely
+\begin{equation}\label{eq:global-homomorphism}
+ \widetilde\psi:\Q^{(\cfrak)}\longrightarrow\T,
+ \qquad
+ \widetilde\psi(z)=
+ \sum_{\xi\in\supp z}\theta_\xi(z(\xi)).
+\end{equation}
+Finally, let $\psi=\widetilde\psi\mathbin{\upharpoonright}G$.
+
+We first verify that $\psi$ extends $\psi_D$.  If $z\in\Q^{(D)}$, then
+\[
+ \widetilde\psi(z)
+ =\sum_{\xi\in\supp z}\theta_\xi(z(\xi))
+ =\sum_{\xi\in\supp z}\widetilde\psi_D(z(\xi)e_\xi)
+ =\widetilde\psi_D(z).
+\]
+Thus $\widetilde\psi$ extends $\widetilde\psi_D$, so its restriction $\psi$
+extends $\psi_D$.
+
+We now verify the ultrafilter limit identities.  Fix $\alpha<\cfrak$.
+Suppose first that $\iota(\alpha)\in D$.  The hypothesis on $D$ gives
+$\supp h_\alpha(n)\subseteq D$ for every $n\in\N$.  Hence
+$h_\alpha(n),e_{\iota(\alpha)}\in G_D$, and, since $\psi$ extends $\psi_D$,
+\eqref{eq:local-admissibility} gives
+\[
+ p_\alpha\text{-}\lim_n\psi(h_\alpha(n))
+ =\psi(e_{\iota(\alpha)}).
+\]
+
+Suppose now that $\iota(\alpha)\notin D$.  By
+\eqref{eq:prepared-support},
+\[
+ \supp h_\alpha(n)\subseteq\iota(\alpha)
+ \qquad(n\in\N),
+\]
+so every coordinate occurring in $h_\alpha(n)$ precedes
+$\iota(\alpha)$.  Consequently, \eqref{eq:global-homomorphism} and
+\eqref{eq:stage-evaluation} give
+\[
+ \psi(h_\alpha(n))
+ =\widetilde\psi(h_\alpha(n))
+ =w_{\alpha,n}.
+\]
+Therefore, by \eqref{eq:compact-stage-limit} and
+\eqref{eq:coordinate-one},
+\[
+ p_\alpha\text{-}\lim_n\psi(h_\alpha(n))
+ =t_\alpha
+ =\theta_{\iota(\alpha)}(1)
+ =\psi(e_{\iota(\alpha)}).
+\]
+\end{proof}
+
+Proposition~\ref{prop:local-fusion} provides a homomorphism
+$\psi_D:G_D\to\T$ that does not vanish at the chosen nonzero vector $x$ and
+satisfies \eqref{eq:local-admissibility}.  By
+Proposition~\ref{prop:transfinite-extension}, it extends to a homomorphism on
+$G$ satisfying all the limit identities stated there.
+
+\begin{corollary}\label{cor:admissible-homomorphisms}
+For every $0\neq x\in G$ there exists a homomorphism
+$\psi_x:G\to\T$ such that
+\begin{enumerate}
+\item\label{item:detect-x} $\psi_x(x)\neq0$;
+\item\label{item:all-admissible} for every $\alpha<\cfrak$,
+\[
+ p_\alpha\text{-}\lim_n\psi_x(h_\alpha(n))
+ =\psi_x(e_{\iota(\alpha)}).
+\]
+\end{enumerate}
+\end{corollary}

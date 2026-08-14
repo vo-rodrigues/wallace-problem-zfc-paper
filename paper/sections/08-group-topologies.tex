@@ -1,0 +1,67 @@
+\section{The group topologies}\label{sec:group-topologies}
+
+For each $0\neq x\in G$ choose a homomorphism $\psi_x$ as in
+Corollary~\ref{cor:admissible-homomorphisms}.  Define
+\[
+ \Delta_G:G\longrightarrow
+ \T^{\,G\setminus\{0\}},
+ \qquad
+ \Delta_G(z)=(\psi_x(z))_{x\neq0},
+\]
+and give $G$ the initial topology $\tau_G$ induced by this map.
+
+\begin{lemma}\label{lem:initial-topology}
+The topology $\tau_G$ is a Tychonoff group topology.  For
+every $\alpha<\cfrak$, the free ultrafilter $p_\alpha$ satisfies
+\begin{equation}\label{eq:group-ultrafilter-limit}
+ p_\alpha\text{-}\lim_n h_\alpha(n)=e_{\iota(\alpha)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The initial topology of a homomorphism into a topological group is a group
+topology.  The diagonal is injective: if $z\neq w$, then $x=z-w\neq0$, and
+Corollary~\ref{cor:admissible-homomorphisms}\ref{item:detect-x} gives
+$\psi_x(x)\neq0$, so
+$\psi_x(z)\neq\psi_x(w)$.  Since $\T$ is Hausdorff, the induced
+topology is Hausdorff.  In fact, $\Delta_G$ identifies $(G,\tau_G)$ with a
+subspace of a power of the compact Hausdorff group $\T$, so
+$(G,\tau_G)$ is Tychonoff.
+
+For a fixed $\alpha<\cfrak$,
+Corollary~\ref{cor:admissible-homomorphisms}\ref{item:all-admissible} gives
+\[
+ p_\alpha\text{-}\lim_n\psi_x(h_\alpha(n))
+ =\psi_x(e_{\iota(\alpha)})\qquad(x\neq0).
+\]
+Hence $\Delta_G(h_\alpha(n))$ converges along $p_\alpha$ to
+$\Delta_G(e_{\iota(\alpha)})$, since convergence in a product is
+coordinatewise.  As $\tau_G$ is induced by the injective map
+$\Delta_G$, this is precisely \eqref{eq:group-ultrafilter-limit}.
+\end{proof}
+
+We are now ready to give the proofs of Theorem~\ref{thm:main} and
+Proposition~\ref{prop:rational}.
+
+\begin{proof}[Proof of the main results]
+Lemma~\ref{lem:initial-topology} shows that $\tau_G$ is a Hausdorff group
+topology.  Let $s:\N\to G$ be injective.  The enumeration in
+Section~\ref{sec:block-ultrafilters} gives a unique $\alpha<\cfrak$ with
+$s=s_\alpha$.  By
+Lemma~\ref{lem:independent-block-subsequences}, the map
+$\varphi_\alpha:\N\to\N$ is strictly increasing and
+$h_\alpha=s\circ\varphi_\alpha$.  By
+Lemma~\ref{lem:initial-topology} and
+\eqref{eq:group-ultrafilter-limit}, the free ultrafilter $p_\alpha$
+satisfies
+\[
+ p_\alpha\text{-}\lim_n s\bigl(\varphi_\alpha(n)\bigr)
+ =e_{\iota(\alpha)}\neq0.
+\]
+Thus all the hypotheses of Lemma~\ref{lem:topological-reduction} hold,
+so $(G,\tau_G)$ is countably compact and every convergent sequence in it is
+eventually constant.  This proves Theorem~\ref{thm:main}.  Taking
+$G=\Q^{(\cfrak)}$ and transporting the resulting topology along an algebraic
+isomorphism $\Q^{(\cfrak)}\cong(\mathbb R,+)$ gives
+Proposition~\ref{prop:rational}.
+\end{proof}

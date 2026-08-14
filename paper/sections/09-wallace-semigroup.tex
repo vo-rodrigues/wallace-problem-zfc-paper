@@ -1,0 +1,25 @@
+\section{The Wallace semigroup}
+
+Specialize the preceding construction to $G=\Z^{(\cfrak)}$, with its
+canonical basis, and let $\tau=\tau_G$ be the resulting topology.  Consider
+\[
+ P=\{z\in\Z^{(\cfrak)}:z(\xi)\geq0\text{ for every }\xi<\cfrak\}\subseteq \Z^{(\cfrak)}.
+\]
+Of course, $P$ is a subsemigroup of $\mathbb Z^{(\cfrak)}$ under addition, so
+it is two-sided cancellative and Tychonoff, and it is clearly not a group.
+It remains to see that $P$ is countably compact.
+
+\begin{proof}[Proof of Corollary~\ref{cor:wallace}]
+Let $A\subseteq P$ be countably infinite and choose an injective enumeration
+$s:\N\to A$.  Let $\alpha<\cfrak$ be the unique index for which
+$s=s_\alpha$.  The subsequence
+$h_\alpha=s_\alpha\circ\varphi_\alpha$ remains in $A$, and
+\[
+ p_\alpha\text{-}\lim_n h_\alpha(n)=e_{\iota(\alpha)}
+\]
+in $\Z^{(\cfrak)}$.  Both the sequence and its limit lie in $P$, so the same
+convergence holds in the subspace topology.  Since $p_\alpha$ is free and
+$h_\alpha$ is injective, $e_{\iota(\alpha)}$ is an accumulation point of
+$A$ in $P$.
+Thus, $P$ is countably compact.
+\end{proof}

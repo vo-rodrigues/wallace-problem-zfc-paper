@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+message: "Please cite the paper described in preferred-citation and the accompanying Lean formalization."
+title: "Lean 4 formalization of the Wallace problem in ZFC"
+type: software
+authors:
+  - family-names: "Trianon-Fraga"
+    given-names: "Juliane"
+    affiliation: "Independent researcher, São Paulo, SP, Brazil"
+    email: "julianetrianon@gmail.com"
+  - family-names: "de Oliveira Rodrigues"
+    given-names: "Vinicius"
+    affiliation: "Department of Mathematics, Institute of Mathematics, Statistics and Computer Science, University of São Paulo, São Paulo, SP, Brazil"
+    email: "vinior@ime.usp.br"
+version: 0.1.0
+date-released: "2026-08-14"
+repository-code: "https://github.com/vo-rodrigues/wallace-problem-zfc-paper"
+url: "https://vo-rodrigues.github.io/wallace-problem-zfc-paper/wallace-preprint.pdf"
+keywords:
+  - "countably compact group topology"
+  - "torsion-free Abelian group"
+  - "free Abelian group"
+  - "Baer--Specker group"
+  - "nontrivial convergent sequence"
+  - "Wallace semigroup"
+  - "bicyclic semigroup"
+  - "paratopological group"
+  - "Lean 4"
+  - "formalized mathematics"
+preferred-citation:
+  type: unpublished
+  title: "The Wallace problem and countably compact torsion-free Abelian groups in ZFC"
+  authors:
+    - family-names: "Trianon-Fraga"
+      given-names: "Juliane"
+      affiliation: "Independent researcher, São Paulo, SP, Brazil"
+      email: "julianetrianon@gmail.com"
+    - family-names: "de Oliveira Rodrigues"
+      given-names: "Vinicius"
+      affiliation: "Department of Mathematics, Institute of Mathematics, Statistics and Computer Science, University of São Paulo, São Paulo, SP, Brazil"
+      email: "vinior@ime.usp.br"
+  abstract: >-
+    We prove in ZFC that every torsion-free Abelian group of cardinality continuum admits a
+    Hausdorff countably compact group topology without nontrivial convergent sequences. In
+    particular, this applies to the free Abelian group Z^(c), the Baer--Specker group Z^omega,
+    and Q^(c). For the topology constructed on Z^(c), the coordinatewise nonnegative cone is
+    countably compact in the subspace topology. Consequently, there exists in ZFC a commutative
+    Tychonoff countably compact topological semigroup which has two-sided cancellation but is not
+    a group, giving a negative answer to Wallace's question. Combined with earlier results, the
+    main theorem also yields in ZFC a Tychonoff countably compact topological semigroup containing
+    a copy of the bicyclic semigroup and a functionally Hausdorff countably compact
+    paratopological group that is not a topological group.
+  keywords:
+    - "countably compact group topology"
+    - "torsion-free Abelian group"
+    - "free Abelian group"
+    - "Baer--Specker group"
+    - "nontrivial convergent sequence"
+    - "Wallace semigroup"
+    - "bicyclic semigroup"
+    - "paratopological group"
+  date-released: "2026-08-14"
+  year: 2026
+  url: "https://vo-rodrigues.github.io/wallace-problem-zfc-paper/wallace-preprint.pdf"
+  license: CC-BY-4.0

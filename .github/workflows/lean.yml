@@ -1,0 +1,49 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Lean and Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: false
+          use-mathlib-cache: true
+
+      - name: Show Lean version
+        working-directory: lean
+        run: lake env lean --version
+
+      - name: Strict build
+        working-directory: lean
+        run: lake --rehash --wfail build
+
+      - name: Audit public statements
+        working-directory: lean
+        run: lake env lean Wallace/StatementAudit.lean
+
+      - name: Audit axioms
+        working-directory: lean
+        run: lake env lean Wallace/Audit.lean

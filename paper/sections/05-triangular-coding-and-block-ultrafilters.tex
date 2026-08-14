@@ -1,0 +1,310 @@
+\section{Block ultrafilters}\label{sec:block-ultrafilters}
+
+Fix a torsion-free Abelian group $G$ of cardinality $\cfrak$ and, using
+Lemma~\ref{lem:torsion-free-coordinatization}, identify it so that
+\[
+ \Z^{(\cfrak)}\leq G\leq\Q^{(\cfrak)}.
+\]
+There are exactly $\cfrak$ injective sequences in $G$.  Enumerate them without repetitions as
+$(s_\alpha)_{\alpha<\cfrak}$.
+
+For each $\alpha<\cfrak$, the union of the supports of the terms of
+$s_\alpha$ is countable and hence bounded in $\cfrak$, because
+$\operatorname{cf}(\cfrak)>\omega$ by K\"onig's theorem.  Recursively choose
+distinct coordinates $\iota(\alpha)<\cfrak$ so that $\iota$ is an injection
+and
+\[
+ \bigcup_{n\in\N}\supp s_\alpha(n)
+ \subseteq\iota(\alpha)
+ \qquad(\alpha<\cfrak).
+\]
+
+We also fix the numerical parameters and the finite blocks used in the
+construction as follows.
+
+\begin{itemize}[
+    leftmargin=*,
+    itemsep=1.25em,
+    topsep=0.75em
+]
+
+\item 
+The sequence $(N_l)_{l\in\N}$ is defined recursively by
+\[
+N_l
+=
+(l+2)
+\left(
+2l+2+\sum_{j<l}N_j
+\right)
+\qquad(l\in\N),
+\]
+where the empty sum is understood to be equal to $0$.
+
+\item 
+For every $l\in\N$, put
+\begin{equation}\label{eq:local-stage-properties2}
+S_l=\sum_{j<l}N_j,
+\quad
+R_l=S_l+2l+2\quad \text{and} \quad \varepsilon_l=2^{-(l+6)}.
+\end{equation}
+
+\item 
+For every $l\in\N$ and every positive integer
+$m\leq R_l+N_l$, choose an integer $q(m,\varepsilon_l)$ supplied by
+Lemma~\ref{lem:uniform-kronecker}. Then put
+\[
+Q_l
+=
+\max\Bigl(
+\{1\}\cup
+\{q(m,\varepsilon_l):1\leq m\leq R_l+N_l\}
+\Bigr).
+\]
+
+\item 
+For every $l\in\N$, let
+\[
+M_l=M(R_l,Q_l)
+\]
+be the integer supplied by Lemma~\ref{lem:bounded-deletion} for the
+parameters $R_l$ and $Q_l$.
+
+\item 
+Finally, define
+\[
+I_l
+=
+\{S_l,S_l+1,\ldots,S_l+N_l-1\}
+\qquad(l\in\N).
+\]
+
+\end{itemize}
+
+For every $l\in\N$, the definitions give
+\[
+ N_l=(l+2)R_l,
+ \qquad
+ \frac{R_l}{N_l}=\frac1{l+2} \quad\text{and}\quad \sum_{l\in\N}\varepsilon_l=\frac1{32}.
+\]
+The intervals $(I_l)_{l\in\N}$ are pairwise disjoint and partition
+$\N$.
+
+\begin{lemma}\label{lem:independent-block-subsequences}
+There exist strictly increasing maps $\varphi_\alpha:\N\to\N$ and sequences
+\[
+h_\alpha=s_\alpha\circ\varphi_\alpha:
+\N\longrightarrow G
+\qquad(\alpha<\cfrak)
+\]
+such that, for every $\alpha<\cfrak$, the following conditions hold:
+\begin{itemize}
+\item for every $l\in\N$, the set
+\[
+X_{\alpha,l}
+=
+\{h_\alpha(n)-e_{\iota(\alpha)}:n\in I_l\}
+\]
+has cardinality $N_l$ and is $M_l$-independent;
+
+\item for each $n\in\N$,
+\begin{equation}\label{eq:prepared-support}
+ \supp h_\alpha(n)\subseteq\iota(\alpha).
+\end{equation}
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Fix $\alpha<\cfrak$, and define $\delta_\alpha:\N\to G$
+by
+\[
+\delta_\alpha(k)
+=
+s_\alpha(k)-e_{\iota(\alpha)}
+\qquad(k\in\N).
+\]
+The map $\delta_\alpha$ is injective.
+
+\begin{claim}
+There exists a sequence $(K_{\alpha,l}:l\in\N)$ of finite subsets of $\N$
+satisfying the following conditions:
+\begin{enumerate}[label=(\alph*)]
+\item $|K_{\alpha,l}|=N_l$;
+
+\item $\max K_{\alpha,j}<\min K_{\alpha,l}$
+whenever $j<l$;
+
+\item $\delta_\alpha[K_{\alpha,l}]$ is $M_l$-independent.
+\end{enumerate}
+\end{claim}
+\begin{proof}[Proof of the claim]
+Suppose that $K_{\alpha,j}$ has been chosen for every $j<l$. Put
+\[
+r_{\alpha,l}
+=
+\begin{cases}
+0,&l=0,\\[2mm]
+1+\max\displaystyle\bigcup_{j<l}K_{\alpha,j},&l>0.
+\end{cases}
+\]
+Since the set
+\[
+T_{\alpha,l}
+=
+\{\delta_\alpha(k):k\geq r_{\alpha,l}\}
+\]
+is infinite and $G$ is torsion-free, Lemma~\ref{lem:finite-extraction}
+provides an $M_l$-independent set
+\[
+Z_{\alpha,l}\subseteq T_{\alpha,l}
+\]
+of cardinality $N_l$.
+
+Let
+\[
+K_{\alpha,l}
+=
+\delta_\alpha^{-1}[Z_{\alpha,l}].
+\]
+As $\delta_\alpha$ is injective and
+$Z_{\alpha,l}\subseteq T_{\alpha,l}$, we have
+$|K_{\alpha,l}|=|Z_{\alpha,l}|=N_l$,
+$K_{\alpha,l}\subseteq\N\setminus r_{\alpha,l}$, and
+$\delta_\alpha[K_{\alpha,l}]=Z_{\alpha,l}$.
+Therefore the three recursive requirements are satisfied.
+\end{proof}
+For every $l\in\N$, enumerate $K_{\alpha,l}$ increasingly as
+\[
+K_{\alpha,l}
+=
+\{k_{\alpha,l,0}
+  <k_{\alpha,l,1}
+  <\cdots
+  <k_{\alpha,l,N_l-1}\}.
+\]
+We now define an auxiliary map $\varphi_\alpha:\N\to\N$
+by
+\[
+\varphi_\alpha(S_l+j)
+=
+k_{\alpha,l,j}
+\qquad(l\in\N,\ j<N_l).
+\]
+Since the intervals $I_l$
+partition $\N$, this defines $\varphi_\alpha$ on all of $\N$.  The map
+$\varphi_\alpha$ is strictly increasing.
+Define
+\[
+h_\alpha=s_\alpha\circ \varphi_\alpha:\N\to G.
+\]
+For every $l\in\N$, we have
+\[
+\begin{aligned}
+X_{\alpha,l}
+&=
+\{h_\alpha(n)-e_{\iota(\alpha)}:n\in I_l\}\\
+&=
+\{s_\alpha(k_{\alpha,l,j})-e_{\iota(\alpha)}:j<N_l\}\\
+&=
+\delta_\alpha[K_{\alpha,l}]
+=
+Z_{\alpha,l}.
+\end{aligned}
+\]
+Consequently, $X_{\alpha,l}$ has cardinality $N_l$ and is
+$M_l$-independent.
+
+Finally, since $h_\alpha$ is a subsequence of $s_\alpha$,
+\[
+\supp h_\alpha(n)\subseteq\iota(\alpha)
+\qquad(n\in\N).
+\]
+\end{proof}
+
+Fix sequences $(h_\alpha)_{\alpha<\cfrak}$ as in
+Lemma~\ref{lem:independent-block-subsequences} and a pairwise almost disjoint
+family
+\[
+ (A_\alpha)_{\alpha<\cfrak}\subseteq[\N]^\omega;
+\]
+thus every $A_\alpha$ is infinite and
+$|A_\alpha\cap A_\beta|<\infty$ whenever $\alpha\neq\beta$.  It is well known that such a family
+exists in ZFC.  For every
+$\alpha<\cfrak$, define
+\[
+\mathscr D_\alpha
+=
+\left\{
+C\subseteq\N:
+\lim_{\substack{l\in A_\alpha\\l\to\infty}}
+\frac{|I_l\setminus C|}{N_l}=0
+\right\}.
+\]
+
+For every $\alpha<\cfrak$, the family $\mathscr D_\alpha$ is a free filter on
+$\N$.  Indeed, it contains $\N$, does not contain the empty set, and is upward
+closed.  If $C,C'\in\mathscr D_\alpha$, then
+\[
+ |I_l\setminus(C\cap C')|
+ \leq |I_l\setminus C|+|I_l\setminus C'|,
+\]
+so $C\cap C'\in\mathscr D_\alpha$.  Finally, if $F\subseteq\N$ is finite,
+then $I_l\cap F=\varnothing$ for all sufficiently large $l$, and hence
+$\N\setminus F\in\mathscr D_\alpha$.
+
+\begin{lemma}\label{lem:block-filters}
+Let $\alpha<\cfrak$.  Suppose that $B\subseteq A_\alpha$,
+$A_\alpha\setminus B$ is finite, and
+\[
+E_l\subseteq I_l,
+\qquad
+|E_l|\leq R_l
+\qquad(l\in B).
+\]
+Then $\displaystyle \bigcup_{l\in B}(I_l\setminus E_l)
+\in\mathscr D_\alpha$.
+\end{lemma}
+
+\begin{proof}
+Put $\displaystyle U
+=
+\bigcup_{l\in B}(I_l\setminus E_l)$.
+
+Since $A_\alpha\setminus B$ is finite, there exists $l_0\in\N$ such
+that $A_\alpha\cap[l_0,\infty)\subseteq B$.  Suppose that $l\in A_\alpha$
+and $l\geq l_0$.  Then $l\in B$, and, as the intervals
+$(I_j)_{j\in\N}$ are pairwise disjoint, we have
+$I_l\cap U=I_l\setminus E_l$ and hence $I_l\setminus U=E_l$.
+Consequently,
+\[
+\frac{|I_{l}\setminus U|}{N_{l}}
+=
+\frac{|E_{l}|}{N_{l}}
+\leq
+\frac{R_{l}}{N_{l}}
+=
+\frac{1}{l+2},
+\]
+and thus
+\[
+\lim_{\substack{l\in A_\alpha\\l\to\infty}}
+\frac{|I_l\setminus U|}{N_l}=0.
+\]
+By the definition of $\mathscr D_\alpha$, it follows that
+$U\in\mathscr D_\alpha$.
+\end{proof}
+
+For every $\alpha<\cfrak$, choose an ultrafilter $p_\alpha$ on $\N$
+such that $\mathscr D_\alpha\subseteq p_\alpha$.
+The ultrafilter $p_\alpha$ is free because $\mathscr D_\alpha$ contains the
+cofinite filter.
+In particular, whenever $B\subseteq A_\alpha$,
+$A_\alpha\setminus B$ is finite, and
+\[
+E_l\subseteq I_l,
+\qquad
+|E_l|\leq R_l
+\qquad(l\in B),
+\]
+we have $\bigcup_{l\in B}(I_l\setminus E_l)
+\in p_\alpha$.

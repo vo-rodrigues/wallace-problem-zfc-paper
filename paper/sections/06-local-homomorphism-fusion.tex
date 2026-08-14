@@ -1,0 +1,306 @@
+\section{Local fusion of circle-valued homomorphisms}
+
+Fix $x\in G\setminus\{0\}$.  We shall construct a homomorphism that
+does not vanish at $x$ and satisfies the prescribed ultrafilter limits for
+all sequences whose distinguished coordinate belongs to a suitable
+countable set.
+
+\begin{lemma}\label{lem:countable-dependency-closure}
+Let $(D_k)_{k\in\N}$ be a sequence defined recursively as follows:
+\[
+D_0=\supp x;
+\]
+\[
+D_{k+1}
+=
+D_k\cup
+\bigcup_{\substack{\alpha<\cfrak\\ \iota(\alpha)\in D_k}}
+\ \bigcup_{n\in\N}\supp h_\alpha(n).
+\]
+
+Let $D=\bigcup_{k\in\N}D_k$.
+
+Then $D$ is countable. Moreover, for every $\alpha<\cfrak$ such that
+$\iota(\alpha)\in D$, we have
+\[
+\supp h_\alpha(n)\subseteq D
+\qquad\text{for every }n\in\N.
+\]
+\end{lemma}
+
+\begin{proof}
+A straightforward induction shows that $D_k$ is
+countable for every $k\in\N$.  Hence, $D$ is countable.
+
+Now suppose that $\iota(\alpha)\in D$.  Then $\iota(\alpha)\in D_k$ for
+some $k$,
+and the definition of $D_{k+1}$ gives
+$\supp h_\alpha(n)\subseteq D_{k+1}\subseteq D$ for every $n\in\N$.
+\end{proof}
+
+From now on, put
+\[
+ G_D=G\cap\Q^{(D)} \qquad\text{and}\qquad
+  \Gamma_D
+ =
+ \{\alpha<\cfrak:\iota(\alpha)\in D\}.
+\]
+Choose an enumeration without repetitions
+$\Gamma_D=\{\alpha_j:j<J\}$, where $J\leq\omega$. Now, put
+\[
+ B_{\alpha_j}
+ =
+ A_{\alpha_j}\setminus\bigcup_{i<j}A_{\alpha_i}
+ \qquad(j<J).
+\]
+
+It is clear that $(B_{\alpha_j}:j<J)$ are pairwise disjoint and, for each
+$j<J$, we have
+\begin{equation}\label{eq:local-block-properties}
+ B_{\alpha_j}\subseteq A_{\alpha_j}
+ \quad\text{and}\quad
+ |A_{\alpha_j}\setminus B_{\alpha_j}|<\infty.
+\end{equation}
+
+For each $l\in\N$ there is at
+most one $\alpha\in\Gamma_D$ such that $l\in B_\alpha$.  We define
+\begin{equation}\label{eq:local-stage-set}
+ X_l=
+ \begin{cases}
+  X_{\alpha,l},&\text{if $l\in B_\alpha$ for some $\alpha\in\Gamma_D$},\\
+  \varnothing,&\text{if $l\notin\displaystyle\bigcup_{\alpha\in\Gamma_D}B_\alpha$}.
+ \end{cases}
+\end{equation}
+
+
+\begin{lemma}
+\label{lem:local-stage-properties}
+For every $l\in\N$,
+\begin{equation}\label{eq:local-stage-properties}
+ X_l\subseteq G_D,
+ \qquad
+ |X_l|\leq N_l,
+ \qquad
+ X_l\text{ is $M_l$-independent}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $X_l=\varnothing$, all three assertions are immediate.  Otherwise,
+$X_l=X_{\alpha,l}$ for the unique $\alpha\in\Gamma_D$ such that
+$l\in B_\alpha$.  Since $\iota(\alpha)\in D$,
+Lemma~\ref{lem:countable-dependency-closure}
+shows that
+\[
+ X_{\alpha,l}
+ =
+ \{h_\alpha(n)-e_{\iota(\alpha)}:n\in I_l\}
+ \subseteq G_D.
+\]
+Then Lemma~\ref{lem:independent-block-subsequences} shows that
+$|X_l|=|X_{\alpha,l}|=N_l$ and that $X_l=X_{\alpha,l}$ is
+$M_l$-independent.
+\end{proof}
+
+Since $D$ is countable, so is $\Q^{(D)}$, and hence $G_D$ is countable.  Fix
+a surjective sequence $(g_l)_{l\in\N}$ in $G_D$, repeating elements if
+needed.
+
+\begin{lemma}
+\label{lem:initial-homomorphism}
+There is a homomorphism $\psi_0:G_D\to\T$ such that
+\begin{equation}\label{eq:initial-homomorphism}
+ \psi_0(x)=\frac12+\Z.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $G_D$ is torsion-free and $x\neq0$, the cyclic group
+$\langle x\rangle$ is isomorphic to $\Z$.  The assignment
+\[
+ nx\longmapsto \frac n2+\Z
+\]
+defines a homomorphism from $\langle x\rangle$ to $\T$.  Since $\T$ is an
+injective Abelian group, this homomorphism extends to $G_D$.
+\end{proof}
+
+\begin{proposition}\label{prop:local-fusion}
+There exists a homomorphism $\psi_D:G_D\to\T$ such that
+\begin{enumerate}
+\item $\psi_D(x)\neq0$;
+\item for every $\alpha\in\Gamma_D$,
+\begin{equation}\label{eq:local-admissibility}
+ p_\alpha\text{-}\lim_n\psi_D(h_\alpha(n))
+ =
+ \psi_D(e_{\iota(\alpha)}).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\psi_0$ be supplied by Lemma~\ref{lem:initial-homomorphism}.  We
+recursively construct sequences $(\psi_l)_{l\in\N}$, $(A_l)_{l\in\N}$, and
+$(Y_l)_{l\in\N}$ such that, for each $l\in\N$:
+\begin{enumerate}
+    \item\label{item:local-stage-homomorphism}
+    $\psi_l:G_D\to\T$ is a homomorphism;
+    \item\label{item:local-stage-control-set}
+    $A_l=\bigcup_{j<l}Y_j\cup\{x\}\cup\{g_0,\ldots,g_l\}$;
+    \item\label{item:local-stage-subset}
+    $Y_l\subseteq X_l$;
+    \item\label{item:local-stage-deletion}
+    $|X_l\setminus Y_l|\leq R_l$;
+    \item\label{item:local-stage-old}
+    $\|\psi_{l+1}(a)-\psi_l(a)\|<\varepsilon_l$ for every $a\in A_l$;
+    \item\label{item:local-stage-new}
+    $\|\psi_{l+1}(y)\|<\varepsilon_l$ for every $y\in Y_l$.
+\end{enumerate}
+Having defined $(\psi_i)_{i\leq l}$, $(A_i)_{i\leq l}$, and
+$(Y_i)_{i<l}$, we show how to define $A_l$, $Y_l$, and $\psi_{l+1}$.
+
+Start by defining $A_l$ as in item~\ref{item:local-stage-control-set}.
+At each preceding step
+$j<l$, we have $Y_j\subseteq X_j$; hence, by
+\eqref{eq:local-stage-properties}, $|Y_j|\leq |X_j|\leq N_j$.
+It follows from \eqref{eq:local-stage-properties2} that
+\begin{align*}
+ |A_l|
+ &\leq \sum_{j<l}|Y_j|+1+(l+1)\\
+ &\leq \sum_{j<l}N_j+l+2\\
+ &=S_l+l+2\leq R_l.
+\end{align*}
+
+We now apply Lemma~\ref{lem:fusion-step} with
+$G=G_D$, $A=A_l$, $X=X_l$, $\psi=\psi_l$,
+$\varepsilon=\varepsilon_l$, $R=R_l$, and $Q=Q_l$.  In the notation of
+that lemma, $M=M(R_l,Q_l)=M_l$.  This application is valid because
+$|A_l|\leq R_l$, $X_l$ is $M_l$-independent, and, since
+$|X_l|\leq N_l$, every positive integer $m\leq R_l+|X_l|$ satisfies
+$m\leq R_l+N_l$, so $q(m,\varepsilon_l)\leq Q_l$ by the definition of
+$Q_l$.  We obtain a set
+$Y_l\subseteq X_l$ and a homomorphism
+$\psi_{l+1}:G_D\to\T$ satisfying
+items~\ref{item:local-stage-subset}--\ref{item:local-stage-new}.  This
+completes the recursive construction.
+
+We next prove that the sequence $(\psi_l(g))_{l\in\N}$ converges for
+every $g\in G_D$.  Choose $m$ such that $g_m=g$.  For every $l\geq m$
+we have $g\in A_l$, and therefore
+\[
+ \|\psi_{l+1}(g)-\psi_l(g)\|<\varepsilon_l.
+\]
+Since $\sum_l\varepsilon_l<\infty$, the sequence
+$(\psi_l(g))_l$ is Cauchy in $\T$.  The circle group is a complete metric
+space, so a limit exists.  Define
+\[
+ \psi_D(g)=\lim_{l\to\infty}\psi_l(g)
+ \qquad(g\in G_D).
+\]
+
+As addition in $\T$ is continuous and $\psi_D$ is the pointwise limit of
+homomorphisms, $\psi_D$ is a homomorphism.
+
+Since $x\in A_l$ for every $l$,
+\eqref{eq:initial-homomorphism} and
+item~\ref{item:local-stage-old} give
+\[
+ \left\|\psi_D(x)-\left(\frac12+\Z\right)\right\|
+ \leq
+ \sum_{l\in\N}\|\psi_{l+1}(x)-\psi_l(x)\|
+ \leq
+ \sum_{l\in\N}\varepsilon_l
+ =\frac1{32}<\frac12.
+\]
+In particular, $\psi_D(x)\neq0$.
+
+\begin{claim}
+For all $l\in\N$ and all $y\in Y_l$, we have
+\begin{equation}\label{eq:small-value-bound}
+ \|\psi_D(y)\|<2\varepsilon_l.
+\end{equation}
+\end{claim}
+\begin{proof}[Proof of the claim]
+Fix $l\in\N$ and $y\in Y_l$.  For every $k>l$,
+item~\ref{item:local-stage-control-set} gives $y\in A_k$, so
+item~\ref{item:local-stage-old} gives
+$\|\psi_{k+1}(y)-\psi_k(y)\|<\varepsilon_k$.  Therefore,
+\begin{align*}
+ \|\psi_D(y)\|
+ &\leq
+ \|\psi_{l+1}(y)\|+\sum_{k>l}\|\psi_{k+1}(y)-\psi_k(y)\|\\
+ &<\varepsilon_l+\sum_{k>l}\varepsilon_k=2\varepsilon_l.
+\end{align*}
+\end{proof}
+
+Now we verify \eqref{eq:local-admissibility}.  Fix
+$\alpha\in\Gamma_D$.  If $l\in B_\alpha$, then the definition
+\eqref{eq:local-stage-set} gives $X_l=X_{\alpha,l}$.  Define
+\[
+ E_l
+ =
+ \{n\in I_l:h_\alpha(n)-e_{\iota(\alpha)}\notin Y_l\}
+ \qquad(l\in B_\alpha).
+\]
+The map $n\longmapsto h_\alpha(n)-e_{\iota(\alpha)}$
+is a bijection from $I_l$ onto $X_{\alpha,l}=X_l$.  Consequently, by
+item~\ref{item:local-stage-deletion},
+\[
+ |E_l|
+ =
+ |X_l\setminus Y_l|
+ \leq R_l
+ \qquad(l\in B_\alpha).
+\]
+Equation~\eqref{eq:local-block-properties} and
+Lemma~\ref{lem:block-filters} now give
+$\displaystyle
+ U_\alpha
+ =
+ \bigcup_{l\in B_\alpha}(I_l\setminus E_l)
+ \in p_\alpha.
+$
+
+We now intend to show that
+\begin{equation}\label{eq:local-limit}
+ p_\alpha\text{-}\lim_n
+ \psi_D(h_\alpha(n)-e_{\iota(\alpha)})
+ =0.
+\end{equation}
+
+Let $n\in U_\alpha$, and let $l$ be the unique index such that
+$n\in I_l$.  Then $l\in B_\alpha$, $n\notin E_l$, and hence
+$h_\alpha(n)-e_{\iota(\alpha)}\in Y_l$.
+It follows from \eqref{eq:small-value-bound} that
+\begin{equation}\label{eq:block-limit-estimate}
+ \|\psi_D(h_\alpha(n)-e_{\iota(\alpha)})\|
+ \leq 2\varepsilon_l.
+\end{equation}
+
+Fix $\delta>0$ and choose $L\in\N$ such that $2\varepsilon_L<\delta$.
+The set $F_L=\bigcup_{l<L}I_l$ is finite, so, since $p_\alpha$ is free,
+\[
+ V_L=U_\alpha\cap(\N\setminus F_L)\in p_\alpha.
+\]
+If $n\in V_L$ and $n\in I_l$, then $n\notin F_L$ implies $l\geq L$.
+Since $(\varepsilon_l)_l$ is decreasing, \eqref{eq:block-limit-estimate}
+gives
+\[
+ \|\psi_D(h_\alpha(n)-e_{\iota(\alpha)})\|
+ \leq 2\varepsilon_l\leq 2\varepsilon_L<\delta.
+\]
+Since $\delta>0$ was arbitrary, \eqref{eq:local-limit} follows.
+
+Finally, the additivity of $\psi_D$ gives
+\[
+ \psi_D(h_\alpha(n))
+ =
+ \psi_D(h_\alpha(n)-e_{\iota(\alpha)})
+ +
+ \psi_D(e_{\iota(\alpha)}),
+\]
+and taking the $p_\alpha$-limit proves
+\eqref{eq:local-admissibility}.
+\end{proof}
+
+The argument uses only that the local group $G_D$ is countable,
+torsion-free, and Abelian.

@@ -1,0 +1,313 @@
+\section{Uniform finite approximation by circle-valued homomorphisms}
+
+A basic ingredient in the construction is the
+following finite interpolation problem.  Given elements
+$z_0,\ldots,z_{m-1}$ of an Abelian group and prescribed target values
+$t_0,\ldots,t_{m-1}\in\T$, we seek a single homomorphism from the ambient
+group to $\T$ whose value at each $z_i$ is ``close'' to $t_i$.
+
+The following Kronecker-type lemma shows
+that, for approximate realization to a fixed accuracy, it is enough to check
+compatibility only with the relations whose coefficients are bounded by a
+suitable finite constant.
+
+\begin{lemma}[Uniform finite Kronecker lemma]\label{lem:uniform-kronecker}
+For every integer $m\geq1$ and every $\varepsilon>0$ there exists $q\in\N$
+with the following property.
+
+For every Abelian group $G$, for every
+$z=(z_i)_{i<m}\in G^m$, and for every
+$t=(t_i)_{i<m}\in\T^m$, if for every relation
+$a=(a_i)_{i<m}\in\Rel(z)$ with $\htop(a)\leq q$ we have
+$\sum_{i<m}a_i t_i=0$, then there exists $\psi\in\Hom(G,\T)$ such that
+\[
+ \max_{i<m}\|\psi(z_i)-t_i\|<\varepsilon.
+\]
+\end{lemma}
+We note that the integer $q$ is independent of $G,z$, and $t$.
+
+We dedicate this section to proving Lemma~\ref{lem:uniform-kronecker}.
+First, we isolate the analytic ingredients that will be needed.  For each
+integer $m\geq1$, on $\T^m$ we use the maximum metric
+\[
+ \rho_\infty(u,v)=\max_{i<m}\|u_i-v_i\|.
+\]
+Let $\mathbb S^1=\{w\in\mathbb C:|w|=1\}$.  The homomorphism
+$r\mapsto e^{2\pi i r}$ from $\mathbb R$ onto $\mathbb S^1$ has kernel
+$\mathbb Z$, so it induces the continuous group isomorphism
+\[
+ E:\T=\mathbb R/\mathbb Z\longrightarrow\mathbb S^1,
+ \qquad E(r+\mathbb Z)=e^{2\pi i r}.
+\]
+For $a=(a_i)_{i<m}\in\Z^m$, define the continuous homomorphism
+\[
+ \phi_a:\T^m\longrightarrow\mathbb S^1,
+ \qquad \phi_a(u)=E\left(\sum_{i<m}a_i u_i\right).
+\]
+
+The only compactness result for families of functions that we need is the
+following compact-metric form of Arzel\`a--Ascoli.  For a proof, see, e.g.,
+\cite[Theorem~8.2.10]{Engelking1989}.
+
+\begin{lemma}[Arzel\`a--Ascoli]\label{lem:arzela-ascoli-uniform}
+Let $X$ be a compact metric space.  If
+$\mathcal F\subseteq C(X,\mathbb R)$ is equicontinuous and uniformly bounded,
+then its closure in the uniform norm is compact.
+\end{lemma}
+
+For the following standard complex form of the Stone--Weierstrass theorem,
+see \cite[Theorem~7.33]{Rudin1976}.  Recall that a subset
+$\mathcal A\subseteq C(X,\mathbb C)$ is uniformly dense in
+$C(X,\mathbb C)$ if it is dense in the topology induced by the uniform norm
+$\|\cdot\|_\infty$.
+
+\begin{theorem}[Complex Stone--Weierstrass theorem]
+\label{thm:complex-stone-weierstrass}
+Let $X$ be a compact Hausdorff space, and let
+$\mathcal A\subseteq C(X,\mathbb C)$ be a complex subalgebra.  If
+$\mathcal A$ contains the constant functions, separates the points of $X$,
+and is closed under complex conjugation, then $\mathcal A$ is uniformly dense
+in $C(X,\mathbb C)$.
+\end{theorem}
+
+\begin{lemma}
+\label{lem:trigonometric-stone-weierstrass}
+For every integer $m\geq1$, the complex linear span of
+$\{\phi_a:a\in\Z^m\}$ is uniformly dense in $C(\T^m,\mathbb C)$.
+\end{lemma}
+
+\begin{proof}
+Their complex linear span is a unital algebra because
+$\phi_0=1$ and $\phi_a\phi_b=\phi_{a+b}$, and it is closed under complex
+conjugation because $\overline{\phi_a}=\phi_{-a}$.  It also separates
+points: if $u\neq v$, then $u_j\neq v_j$ for some $j<m$, and the homomorphism
+$\phi_{e_j}$, where $e_j$ is the $j$th standard basis vector, distinguishes
+$u$ and $v$.
+Theorem~\ref{thm:complex-stone-weierstrass} now applies.
+\end{proof}
+
+We will call each element of the span of $\{\phi_a:a\in\Z^m\}$ a
+\emph{trigonometric polynomial} on $\T^m$.
+
+We now combine these results to obtain the lemma below.
+In its statement, $1$-Lipschitz means Lipschitz with constant $1$ with respect
+to the metric $\rho_\infty$ on $\T^m$ and the usual metric on $\mathbb R$.
+
+\begin{lemma}\label{lem:uniform-frequency-set}
+For every integer $m\geq1$ and every $\eta>0$, there exists a finite set
+$S\subseteq\Z^m$ such that for every $1$-Lipschitz function
+$f:\T^m\to[0,1/2]$ there exist complex coefficients $(c_a)_{a\in S}$
+satisfying
+\[
+ \left\|f-\sum_{a\in S}c_a\phi_a\right\|_\infty<\eta.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal L_m$ be the set of all such functions, regarded as a subset of
+$C(\T^m,\mathbb R)$.  This family is uniformly bounded, equicontinuous (as
+all its members are $1$-Lipschitz), and closed under uniform limits.  Hence it
+is closed in $C(\T^m,\mathbb R)$ and compact by
+Lemma~\ref{lem:arzela-ascoli-uniform}.
+
+For each $f\in\mathcal L_m$, use
+Lemma~\ref{lem:trigonometric-stone-weierstrass} to choose a trigonometric
+polynomial $P_f$ such that $\|f-P_f\|_\infty<\eta/2$.  The uniform balls of
+radius $\eta/2$ centered at the members of $\mathcal L_m$ cover
+$\mathcal L_m$; choose a finite subcover with centers
+$f_0,\ldots,f_N$.
+For each $j\leq N$, choose a finite set $S_j\subseteq\Z^m$ such that
+$P_{f_j}\in\operatorname{span}\{\phi_a:a\in S_j\}$, and set
+$S=\bigcup_{j\leq N} S_j$.
+
+If $f$ belongs to the ball centered at $f_j$, then
+\[
+ \|f-P_{f_j}\|_\infty
+ \leq \|f-f_j\|_\infty+\|f_j-P_{f_j}\|_\infty<\eta.
+\]
+This proves
+the assertion.
+\end{proof}
+
+For an integer $m\geq1$ and a subgroup $R\leq\Z^m$, put
+\[
+ H_R=\left\{u\in\T^m:\sum_{i<m}a_i u_i=0
+                    \text{ for every }a\in R\right\}.
+\]
+
+Recall that if $H$ is a compact Hausdorff Abelian topological group, its
+\emph{normalized Haar measure} is the unique regular Borel measure $\mu$
+on $H$ such that $\mu(H)=1$ and
+$\mu(x+B)=\mu(B)$ for every $x\in H$ and every Borel set $B\subseteq H$.
+Thus $\mu$ is a probability measure invariant under translations; in
+particular, for every continuous $g:H\to\mathbb C$ and every $x\in H$,
+\[
+ \int_H g(x+h)\,d\mu(h)=\int_H g(h)\,d\mu(h).
+\]
+Existence and uniqueness are standard; see
+\cite[Chapter~VII, \S\S~2--3]{Katznelson2004}.
+
+\begin{lemma}
+\label{lem:annihilator-haar-average}
+For every integer $m\geq1$ and every subgroup $R\leq\Z^m$, the set $H_R$ is
+a compact subgroup of $\T^m$, and
+\begin{equation}\label{eq:double-annihilator}
+ \{a\in\Z^m:\phi_a(h)=1\text{ for every }h\in H_R\}=R.
+\end{equation}
+If $\mu_R$ is normalized Haar measure on $H_R$, then, for every
+$a\in\Z^m$ and $s\in\T^m$,
+\begin{equation}\label{eq:haar-homomorphism-average}
+ \int_{H_R}\phi_a(s+h)\,d\mu_R(h)
+ =\begin{cases}
+   \phi_a(s),&a\in R,\\
+   0,&a\notin R.
+  \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The set $H_R$ is an intersection of kernels of continuous homomorphisms
+from $\T^m$ to $\T$, so it is a closed subgroup of the compact group
+$\T^m$.  The inclusion from right to left in
+\eqref{eq:double-annihilator} follows from the definition of $H_R$.
+
+For the reverse inclusion, let $\pi:\Z^m\to\Z^m/R$ be the quotient map and
+suppose that $a\notin R$.  Since $\pi(a)\neq0$, there is a homomorphism
+$\phi:\Z^m/R\to\T$ such that $\phi(\pi(a))\neq0$: first define it on
+$\langle\pi(a)\rangle$ and then use the injectivity of $\T$ to extend it.
+For $i<m$, put $u_i=\phi(\pi(e_i))$.  If $r=(r_i)_{i<m}\in R$, then
+\[
+ \sum_{i<m}r_i u_i
+ =\phi\left(\pi\left(\sum_{i<m}r_i e_i\right)\right)
+ =\phi(\pi(r))=0,
+\]
+so $u=(u_i)_{i<m}\in H_R$.  On the other hand,
+\[
+ \sum_{i<m}a_i u_i=\phi(\pi(a))\neq0.
+\]
+Thus $\phi_a(u)\neq1$, proving \eqref{eq:double-annihilator}.
+
+Put
+\[
+ I_a=\int_{H_R}\phi_a(h)\,d\mu_R(h).
+\]
+If $a\in R$, then $\phi_a$ is identically $1$ on $H_R$, so $I_a=1$.  If
+$a\notin R$, identity \eqref{eq:double-annihilator} gives
+$h_0\in H_R$ with $\phi_a(h_0)\neq1$.  Translation invariance gives
+\[
+ I_a=\int_{H_R}\phi_a(h_0+h)\,d\mu_R(h)=\int_{H_R}\phi_a(h_0)\phi_a(h)\,d\mu_R(h)=\phi_a(h_0)I_a,
+\]
+and hence $I_a=0$.  Finally,
+$\phi_a(s+h)=\phi_a(s)\phi_a(h)$, so
+\[
+  \int_{H_R}\phi_a(s+h)\,d\mu_R(h)=\phi_a(s)I_a,
+\]
+which proves \eqref{eq:haar-homomorphism-average}.
+\end{proof}
+
+Now we are ready to prove Lemma~\ref{lem:uniform-kronecker}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:uniform-kronecker}]
+Set $\eta=\varepsilon/4$, and let $S\subseteq\Z^m$ be supplied by
+Lemma~\ref{lem:uniform-frequency-set}.
+Put
+\[
+ q=\max\bigl(\{1\}\cup\{\htop(a):a\in S\}\bigr).
+\]
+
+\begin{claim}
+For every subgroup $R\leq\Z^m$ and every
+$t\in\T^m$, if
+\[
+ \sum_{i<m}a_i t_i=0
+ \qquad\text{for every }a\in R\cap[-q,q]^m,
+\]
+then $\rho_\infty(t,H_R)<\varepsilon$.
+\end{claim}
+
+\begin{proof}[Proof of the claim]
+Fix a subgroup $R\leq\Z^m$ and $t\in\T^m$ such that
+\begin{equation}\label{eq:short-annihilation}
+ \sum_{i<m}a_i t_i=0\text{ for every }a\in R\cap[-q,q]^m.
+\end{equation}
+Define $d:\T^m\to\mathbb R$ by
+\[
+ d(u)=\rho_\infty(u,H_R)=\inf_{h\in H_R}\rho_\infty(u,h).
+\]
+The function $d$ is $1$-Lipschitz.
+Moreover, $0\in H_R$, and hence
+\[
+ 0\leq d(u)\leq\rho_\infty(u,0)\leq\frac12
+ \qquad(u\in\T^m).
+\]
+Lemma~\ref{lem:uniform-frequency-set}, applied to $d$, gives coefficients
+$(c_a)_{a\in S}\in\mathbb C^S$ such that the trigonometric polynomial
+\[
+ P(u):=\sum_{a\in S}c_a\phi_a(u)
+\]
+satisfies $\|P-d\|_\infty<\eta$.
+
+For $s\in\T^m$, set
+\[
+ A(s)=\int_{H_R}P(s+h)\,d\mu_R(h).
+\]
+Equation~\eqref{eq:haar-homomorphism-average} yields
+\begin{equation}\label{eq:average-polynomial}
+ A(s)=\sum_{a\in S\cap R}c_{a}\phi_a(s).
+\end{equation}
+By the definition of $q$,
+$S\cap R\subseteq R\cap[-q,q]^m$.  Thus
+\eqref{eq:short-annihilation} implies $\phi_a(t)=1$ for every
+$a\in S\cap R$, and \eqref{eq:average-polynomial} gives
+\begin{equation}\label{eq:equal-averages}
+ A(t)=\sum_{a\in S\cap R}c_a\phi_a(t)
+     =\sum_{a\in S\cap R}c_a
+     =\sum_{a\in S\cap R}c_a\phi_a(0)=A(0).
+\end{equation}
+
+Because $d$ vanishes on $H_R$ and $\mu_R$ is a probability measure,
+\begin{equation}\label{eq:average-at-zero}
+ |A(0)|
+ =\left|\int_{H_R}\bigl(P(h)-d(h)\bigr)\,d\mu_R(h)\right|\leq\|P-d\|_\infty<\eta.
+\end{equation}
+Since $H_R$ is a subgroup and $\rho_\infty$ is translation invariant,
+$d(t+h)=d(t)$ for every $h\in H_R$.  Consequently,
+$d(t)=\int_{H_R}d(t+h)\,d\mu_R(h)$, and therefore
+\begin{equation}\label{eq:average-at-t}
+ |d(t)-A(t)|
+ =\left|\int_{H_R}\bigl(d(t+h)-P(t+h)\bigr)\,d\mu_R(h)\right|
+ <\eta.
+\end{equation}
+Combining \eqref{eq:equal-averages}--\eqref{eq:average-at-t}, we obtain
+\[
+ d(t)=|d(t)|
+ \leq |d(t)-A(t)|+|A(0)|
+ <2\eta<\varepsilon.
+\]
+\end{proof}
+
+Now let $G$ be an Abelian group, let
+$z=(z_i)_{i<m}\in G^m$ and
+$t=(t_i)_{i<m}\in\T^m$ satisfy the hypothesis of the lemma, and take
+$R=\Rel(z)$.
+Then $t$ satisfies the hypothesis of the claim for this $R$.  Hence $\rho_\infty(t,H_R)<\varepsilon$, so there
+exists $u\in H_R$ such that
+$\rho_\infty(u,t)<\varepsilon$.  Define a map on the subgroup
+$L=\langle z_i:i<m\rangle\leq G$ by
+\[
+ \varphi\left(\sum_{i<m}n_i z_i\right)=\sum_{i<m}n_i u_i.
+\]
+To see that this is well defined, suppose that $n,n'\in\Z^m$ satisfy
+$\sum_{i<m}n_i z_i=\sum_{i<m}n'_i z_i$.  Then $n-n'\in\Rel(z)=R$, and since
+$u\in H_R$,
+\[
+ \sum_{i<m}n_i u_i-\sum_{i<m}n'_i u_i
+ =\sum_{i<m}(n_i-n'_i)u_i=0.
+\]
+Clearly, $\varphi$ is a homomorphism from $L$ to $\T$.
+By injectivity of $\T$, the map $\varphi$ extends to some
+$\psi\in\Hom(G,\T)$.  For each $i<m$ we have $\psi(z_i)=u_i$, and therefore
+\[
+ \max_{i<m}\|\psi(z_i)-t_i\|=\rho_\infty(u,t)<\varepsilon.
+\]
+\end{proof}

@@ -1,0 +1,49 @@
+# Lean/Lake build cache
+.lake/
+**/.lake/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.ist
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.pdf
+*.ps
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+_minted-*/
+
+# Temporary output
+tmp/
+
+# Editor backup and swap files
+*~
+*.swp
+*.swo
+\#*\#
+.#*
+*(busy)
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

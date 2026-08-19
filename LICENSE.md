@@ -1,6 +1,6 @@
 # Licensing
 
-Copyright 2026 Juliane Trianon-Fraga and Vinicius de Oliveira Rodrigues.
+Copyright 2026 Juliane Trianon Fraga and Vinicius de Oliveira Rodrigues.
 
 This repository contains two separately licensed components:
 

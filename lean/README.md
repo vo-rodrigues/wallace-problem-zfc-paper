@@ -2,8 +2,9 @@
 
 [Português](README.pt-BR.md)
 
-This directory is a self-contained Lean 4 companion to the paper in `../paper`.  It formalizes
-the construction and the three principal statements printed in the introduction:
+This directory is a self-contained Lean 4 companion to
+[arXiv:2608.17317](https://arxiv.org/abs/2608.17317), whose sources are in `../paper`. It
+formalizes the construction and the three principal statements printed in the introduction:
 
 | Paper statement | Lean declaration |
 | --- | --- |

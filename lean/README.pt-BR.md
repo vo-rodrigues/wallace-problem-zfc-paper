@@ -2,7 +2,8 @@
 
 [English](README.md)
 
-Este diretório é um acompanhamento autocontido, em Lean 4, do paper em `../paper`. A
+Este diretório é um acompanhamento autocontido, em Lean 4, do paper
+[arXiv:2608.17317](https://arxiv.org/abs/2608.17317), cujas fontes estão em `../paper`. A
 formalização fecha os três enunciados principais impressos na introdução:
 
 | Enunciado do paper | Declaração Lean |

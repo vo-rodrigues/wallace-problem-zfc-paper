@@ -3,7 +3,7 @@ message: "Please cite the paper described in preferred-citation and the accompan
 title: "Lean 4 formalization of the Wallace problem in ZFC"
 type: software
 authors:
-  - family-names: "Trianon-Fraga"
+  - family-names: "Trianon Fraga"
     given-names: "Juliane"
     affiliation: "Independent researcher, São Paulo, SP, Brazil"
     email: "julianetrianon@gmail.com"
@@ -30,7 +30,7 @@ preferred-citation:
   type: unpublished
   title: "The Wallace problem and countably compact torsion-free Abelian groups in ZFC"
   authors:
-    - family-names: "Trianon-Fraga"
+    - family-names: "Trianon Fraga"
       given-names: "Juliane"
       affiliation: "Independent researcher, São Paulo, SP, Brazil"
       email: "julianetrianon@gmail.com"
@@ -58,7 +58,8 @@ preferred-citation:
     - "Wallace semigroup"
     - "bicyclic semigroup"
     - "paratopological group"
-  date-released: "2026-08-14"
+  date-released: "2026-08-18"
   year: 2026
-  url: "https://vo-rodrigues.github.io/wallace-problem-zfc-paper/wallace-preprint.pdf"
+  doi: "10.48550/arXiv.2608.17317"
+  url: "https://arxiv.org/abs/2608.17317"
   license: CC-BY-4.0

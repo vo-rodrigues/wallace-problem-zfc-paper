@@ -1,15 +1,18 @@
 # The Wallace problem and countably compact torsion-free Abelian groups in ZFC
 
-**Juliane Trianon-Fraga** and **Vinicius de Oliveira Rodrigues**
+**Juliane Trianon Fraga** and **Vinicius de Oliveira Rodrigues**
 
-[Read the latest PDF](https://vo-rodrigues.github.io/wallace-problem-zfc-paper/wallace-preprint.pdf) ·
+[arXiv:2608.17317](https://arxiv.org/abs/2608.17317) ·
+[Read the arXiv PDF](https://arxiv.org/pdf/2608.17317) ·
+[Latest development PDF](https://vo-rodrigues.github.io/wallace-problem-zfc-paper/wallace-preprint.pdf) ·
 [Paper sources](paper/) ·
 [Lean formalization](lean/) ·
 [Formalization audit](lean/AUDIT.md) ·
 [Reproducibility checklist](lean/REPRODUCIBILITY.md)
 
-> **Status:** Preprint is being submitted to arXiv; identifier pending. The PDF linked above is built
-> automatically from the current `main` branch.
+> **Status:** The preprint is available as [arXiv:2608.17317](https://arxiv.org/abs/2608.17317)
+> (v1, submitted 18 August 2026). The development PDF is built automatically from the current
+> `main` branch and may be newer than the arXiv version.
 
 ## Abstract
 
@@ -92,6 +95,26 @@ The core proof, the three principal results above, and two internal propositions
 are kernel-checked. The corollaries relying on substantial external published constructions not
 available in the pinned Mathlib are explicitly documented as out of scope.
 
+## Citation
+
+Please cite the arXiv preprint:
+
+```bibtex
+@misc{trianonfraga2026wallace,
+  title         = {The Wallace problem and countably compact torsion-free Abelian groups in ZFC},
+  author        = {Trianon Fraga, Juliane and de Oliveira Rodrigues, Vinicius},
+  year          = {2026},
+  eprint        = {2608.17317},
+  archiveprefix = {arXiv},
+  primaryclass  = {math.GR},
+  doi           = {10.48550/arXiv.2608.17317},
+  url           = {https://arxiv.org/abs/2608.17317}
+}
+```
+
+Machine-readable metadata for the paper and formalization is available in
+[`CITATION.cff`](CITATION.cff).
+
 ## Declaration of generative AI and AI-assisted technologies
 
 ### Lean formalization
@@ -120,5 +143,3 @@ The paper and its LaTeX sources in `paper/` are licensed under the
 The Lean 4 formalization in `lean/` is licensed under the
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). See [LICENSE.md](LICENSE.md) for
 the precise scope and attribution.
-
-Citation metadata will be updated when the arXiv identifier becomes available.

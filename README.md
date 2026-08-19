@@ -30,8 +30,10 @@ group.
 
 ## Lean verification
 
-The `lean/` directory is a self-contained Lean 4 companion to the paper. It formalizes the
-construction and the three principal statements from the introduction:
+The `lean/` directory is a self-contained Lean 4 companion to the paper. The repository root also
+exposes the same library as a Lake package, with `lean/` as its source directory, so the project
+can be consumed directly as a pinned Git dependency. It formalizes the construction and the three
+principal statements from the introduction:
 
 | Paper statement | Lean declaration |
 | --- | --- |
@@ -64,12 +66,11 @@ map and precise scope boundary.
 Install [elan](https://github.com/leanprover/elan), then run:
 
 ```text
-cd lean
 lake env lean --version
 lake exe cache get
 lake --rehash --wfail build
-lake env lean Wallace/StatementAudit.lean
-lake env lean Wallace/Audit.lean
+lake env lean lean/Wallace/StatementAudit.lean
+lake env lean lean/Wallace/Audit.lean
 ```
 
 The first command must report Lean `4.30.0`. The Mathlib dependency is pinned to `v4.30.0` and
@@ -87,6 +88,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```text
 paper/   LaTeX sources for the preprint
 lean/    Lean 4 formalization, audits, and reproduction instructions
+lakefile.toml, lake-manifest.json, lean-toolchain
+         Root Lake package for downstream pinned Git dependencies
 ```
 
 ## Formalization scope
@@ -140,6 +143,6 @@ authors take full responsibility for the accuracy, originality, and integrity of
 
 The paper and its LaTeX sources in `paper/` are licensed under the
 [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
-The Lean 4 formalization in `lean/` is licensed under the
+The Lean 4 formalization in `lean/` and its root Lake package files are licensed under the
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). See [LICENSE.md](LICENSE.md) for
 the precise scope and attribution.

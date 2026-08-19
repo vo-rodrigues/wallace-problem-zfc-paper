@@ -5,11 +5,17 @@ on:
     branches: [main]
     paths:
       - "lean/**"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
       - ".github/workflows/lean.yml"
   pull_request:
     branches: [main]
     paths:
       - "lean/**"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
       - ".github/workflows/lean.yml"
   workflow_dispatch:
 
@@ -27,23 +33,18 @@ jobs:
       - name: Set up Lean and Mathlib cache
         uses: leanprover/lean-action@v1
         with:
-          lake-package-directory: lean
           auto-config: false
           build: false
           use-mathlib-cache: true
 
       - name: Show Lean version
-        working-directory: lean
         run: lake env lean --version
 
       - name: Strict build
-        working-directory: lean
         run: lake --rehash --wfail build
 
       - name: Audit public statements
-        working-directory: lean
-        run: lake env lean Wallace/StatementAudit.lean
+        run: lake env lean lean/Wallace/StatementAudit.lean
 
       - name: Audit axioms
-        working-directory: lean
-        run: lake env lean Wallace/Audit.lean
+        run: lake env lean lean/Wallace/Audit.lean

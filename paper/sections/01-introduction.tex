@@ -9,17 +9,17 @@ known whether compactness could be replaced by countable compactness.  He
 recorded the question in print in 1955 \cite[p.~101]{Wallace1955}.
 This question was also later
 listed as Question~3L.1 by Comfort in \emph{Open Problems in Topology}
-\cite{Comfort1990}:
+\cite[pp.~335--336]{Comfort1990}:
 
 \begin{quote}
-Must every Hausdorff countably compact topological semigroup with two-sided
-cancellation be a topological group?
+Is every countably compact topological semigroup with two-sided cancellation
+a topological group?
 \end{quote}
 
 A negative example is known as a \emph{Wallace semigroup}.  The problem about the existence
 of Wallace semigroups is delicate, as several other topological properties imply
-that the semigroup is indeed a group.  For example, this conclusion holds under first
-countability and under sequential compactness
+that the semigroup is indeed a topological group.  For example, this conclusion
+holds under countable compactness and first countability, and under sequential compactness
 \cite{MukherjeaTserpes1972,Grant1993}.
 
 On the other hand,
@@ -33,21 +33,28 @@ However, the question of
 whether a Wallace semigroup exists in the standard Zermelo--Fraenkel set
 theory with the Axiom of Choice (ZFC) remained open.
 
-The route from topological groups to Wallace semigroups passes through a
-second long-standing problem.  A countably compact Boolean group without
-nontrivial convergent sequences was constructed in ZFC by Hru\v{s}\'ak, van Mill,
+Wallace's problem relates to at least two other
+long-standing problems.
+The first is Comfort's question about whether there exist, in ZFC, two
+countably compact topological groups whose product is not countably compact
+\cite{Comfort1966Letter} (see also \cite[Question~1A.2, p.~317]{Comfort1990}).
+This is a natural question, since the product of any number of compact topological groups is compact by Tychonoff's theorem, and the product of any number of pseudocompact
+topological groups is pseudocompact \cite{ComfortRoss1966}.
+The first consistent counterexamples to productivity of countable compactness in topological groups were obtained by van Douwen
+\cite{vanDouwen1980}.  Under Martin's Axiom, he constructed an infinite
+countably compact Boolean group without nontrivial
+convergent sequences.
+He proved that if such a group exists, then one can construct two countably compact topological groups whose product is not countably compact.
+The question whether there exists, in ZFC alone, an infinite countably compact
+topological group without nontrivial convergent sequences became known as van Douwen's problem
+and was recently solved with a positive answer by Hru\v{s}\'ak, van Mill,
 Ramos-Garc\'{\i}a, and Shelah \cite{HrusakVanMillRamosShelah2021}.
-That construction resolved the general existence problem posed by van Douwen
-and, together with the reductions of van Douwen and Tomita, the product problem
-of Comfort \cite{vanDouwen1980,Tomita2005Square}.
-However, it did not yield a Wallace semigroup.  Accordingly, Hru\v{s}\'ak,
-van Mill, Ramos-Garc\'{\i}a, and Shelah asked whether
-there exists in ZFC a non-torsion countably compact topological group without
-nontrivial convergent sequences
-\cite[Questions~5.5 and~5.6]{HrusakVanMillRamosShelah2021}; see also
-\cite[Questions~19 and~20]{HrusakShibakov2021}.
 
-Free Abelian groups form the canonical torsion-free test case.  In 1990,
+In the developments leading to the solution of van Douwen's problem,
+it became natural to ask whether there exists, in ZFC, a non-torsion countably
+compact topological group without nontrivial convergent sequences, since no
+such example was known in ZFC.
+
 Comfort asked whether the free Abelian group on $\cfrak$ generators admits a
 countably compact group topology in ZFC, attributing the question to Tkachenko
 \cite[Question~3C.1]{Comfort1990}.  Tkachenko had constructed such a topology
@@ -57,61 +64,46 @@ Martin's Axiom or selective ultrafilters
 BoeroPereiraTomita2019}.  Stronger examples with prescribed compactness of
 finite powers were also obtained from additional set-theoretic hypotheses
 \cite{BelliniHartRodriguesTomita2023,FuentesMaguinaRodriguesTomita2024}.
-The ZFC question for the free Abelian group, including the stronger requirement
-of having no nontrivial convergent sequences, remained open
-\cite[Problem~6.2]{BelliniRodriguesTomita2021Forcing} and
-\cite[Question~6.2]{BelliniHartRodriguesTomita2023}.
+These methods also yielded consistent examples of Wallace semigroups
+\cite{Tomita1995Thesis,MadariagaGarciaTomita2007,BoeroPereiraTomita2019}.
+Further constructions gave Wallace semigroups whose square, cube, or every
+finite power is countably compact
+\cite{BoeroTomita2011,FuentesMaguinaTomita2022,FuentesMaguinaRodriguesTomita2024}.
 
+The least cardinality of an infinite Hausdorff countably compact topological group is $\cfrak$, the cardinality of the continuum.
 Our result treats the entire class of
-torsion-free Abelian groups of cardinality continuum.
+torsion-free Abelian groups of cardinality $\cfrak$.
 
-\begin{theorem}\label{thm:main}
+\begin{maintheorem}\label{thm:main}
 In ZFC every torsion-free Abelian group of cardinality $\cfrak$ admits a
 Hausdorff countably compact group topology in which every convergent sequence
 is eventually constant.
-\end{theorem}
+\end{maintheorem}
 
 Theorem~\ref{thm:main} constructs in
 ZFC a torsion-free Abelian countably compact group with no
-non-trivial convergent sequences. Before this result, the known
-ZFC constructions produced only torsion groups. It was therefore
-unknown whether there exists in ZFC a non-torsion countably
-compact group with no non-trivial convergent sequences. This question was
+non-trivial convergent sequences. Earlier ZFC constructions yielded only topologies in torsion
+groups, including Boolean groups of cardinalities $\cfrak$
+\cite[Theorem~4.1]{HrusakVanMillRamosShelah2021} and $2^{\cfrak}$
+\cite[Theorem~3.1]{TomitaTrianonFraga2022}, as well as Boolean examples with
+different countable compactness properties of their powers
+\cite[Theorems~6.22 and~6.23]{RodriguesSzeptyckiTomita2026}.
+The existence in ZFC of a non-torsion countably compact group without
+non-trivial convergent sequences remained open. This question was also
 posed in \cite[Question~6(a)]{Tomita2019SmallPowers},
 \cite[Question~20]{HrusakShibakov2021},
 \cite[Question~5.6]{HrusakVanMillRamosShelah2021}, and
 \cite[Question~6.8]{TomitaTrianonFraga2022}.
-Theorem~\ref{thm:main} answers it affirmatively. Moreover, since the groups
-constructed here are torsion-free, the theorem also proves the existence in
-ZFC of a torsion-free countably compact group with no non-trivial
-convergent sequences, as asked in
-\cite[Problem~1.2]{BelliniRodriguesTomita2021Forcing}.
 
-Several classical groups illustrate the gain in generality.  Taking
-$G=\Z^{(\cfrak)}$ resolves Tkachenko's free Abelian problem in ZFC, with the
-additional absence of nontrivial convergent sequences.  Taking
-$G=\Z^\omega$ answers Question~14.7(i) of Dikranjan and Shakhmatov about the
-Baer--Specker group \cite{DikranjanShakhmatov2005}.
-We also have the following consequence for the additive group of real numbers.
-
-\begin{proposition}\label{prop:rational}
-In ZFC the additive group $\Q^{(\cfrak)}\approx\mathbb R$ admit Hausdorff
-countably compact group topologies in which every convergent sequence is
-eventually constant.
-\end{proposition}
-
-We apply the construction to
-$\Z^{(\cfrak)}$ and prove that its nonnegative cone is countably compact in the
-induced topology.  Thus the counterexample is commutative and Tychonoff in
-addition to satisfying the requirements of the problem.
-
-\begin{corollary}\label{cor:wallace}
+As a subproduct of Theorem~\ref{thm:main}, we obtain a ZFC construction of a Wallace semigroup.
+\begin{maintheorem}\label{thm:wallace}
 In ZFC there exists a commutative Tychonoff countably compact topological
 semigroup with two-sided cancellation which is not a group.
-\end{corollary}
+\end{maintheorem}
 
 This gives a negative answer in ZFC to Wallace's question
-\cite{Wallace1955,Comfort1990}.  It also settles its later ZFC formulations in
+\cite{Wallace1955,Comfort1990}.
+This question also appears in
 \cite[p.~12]{Shakhmatov2001}, \cite[p.~524]{Tkachenko2002Between},
 \cite[Problem~523]{Pearl2004},
 \cite[Question~5.1(a)]{BoeroPereiraTomita2019},
@@ -120,15 +112,3 @@ This gives a negative answer in ZFC to Wallace's question
 \cite[Problem~6.4]{BelliniRodriguesTomita2021Forcing},
 \cite[Question~6.7]{TomitaTrianonFraga2022}, and
 \cite[Question~6.3]{BelliniHartRodriguesTomita2023}.
-
-The same theorem has further consequences which are not specializations to a
-single familiar group.  Known results reduce problems about the
-bicyclic semigroup, countably compact paratopological groups, and monothetic
-monoids to the existence of a torsion-free Abelian countably compact group
-without nontrivial convergent sequences.  Section~\ref{sec:consequences}
-records these consequences and a consequence for suitable sets.  There we also
-answer a question of Shakhmatov: whether there exists in ZFC a countably
-compact free Abelian group in which every infinite closed subset has
-cardinality at least $\cfrak$ \cite[p.~13]{Shakhmatov2001}.  We prove that
-the topological group constructed on $\Z^{(\cfrak)}$ has this property.
-We also delimit questions for which Theorem~\ref{thm:main} gives a partial answer.
